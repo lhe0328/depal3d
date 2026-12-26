@@ -17,7 +17,7 @@ def find_box_tops(points_base, min_height=0.18, eps=0.012, min_points=200):
     """로봇 기준 좌표(z 위) 점군에서 박스 윗면 후보를 클러스터로 나눈다.
     1) 위를 향한 법선만 남김  2) 팔레트 윗면 높이 이하 제거  3) DBSCAN"""
     pcd = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(points_base))
-    pcd.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=0.02, max_nn=30))
+    pcd.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=0.04, max_nn=100))
     pcd.orient_normals_to_align_with_direction((0, 0, 1))
     n = np.asarray(pcd.normals)
     p = np.asarray(pcd.points)
